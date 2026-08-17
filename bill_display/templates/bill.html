@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ bill.title }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  </head>
+  <body>
+    <main class="page">
+      <article class="bill">
+        {% if bill.identifier or bill.congress_label %}
+        <p class="meta">
+          {% if bill.identifier %}<span>{{ bill.identifier }}</span>{% endif %}
+          {% if bill.identifier and bill.congress_label %}<span aria-hidden="true"> · </span>{% endif %}
+          {% if bill.congress_label %}<span>{{ bill.congress_label }}</span>{% endif %}
+        </p>
+        {% endif %}
+
+        <h1>{{ bill.title }}</h1>
+
+        <section class="status" aria-labelledby="status-heading">
+          <h2 id="status-heading">Status</h2>
+          <p>{{ bill.status }}</p>
+          {% if bill.status_date %}
+          <p class="status-date">Latest action on <time datetime="{{ bill.status_date }}">{{ bill.status_date }}</time></p>
+          {% endif %}
+        </section>
+
+        {% if bill.url %}
+        <p class="bill-link">
+          <a href="{{ bill.url }}" target="_blank" rel="noopener noreferrer">View this bill</a>
+        </p>
+        {% endif %}
+      </article>
+    </main>
+  </body>
+</html>
